@@ -16,11 +16,11 @@ public class HealthMetric {
     @Column(name = "measured_at", nullable = false)
     private OffsetDateTime measuredAt;
 
-    @Column(name = "temperature", nullable = false, precision = 4, scale = 2)
+    @Column(name = "temperature", precision = 4, scale = 2)
     private BigDecimal temperature;
 
-    @Column(name = "pulse", nullable = false)
-    private int pulse;
+    @Column(name = "pulse")
+    private Integer pulse;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
@@ -34,8 +34,8 @@ public class HealthMetric {
     public void setMeasuredAt(OffsetDateTime measuredAt) { this.measuredAt = measuredAt; }
     public BigDecimal getTemperature() { return temperature; }
     public void setTemperature(BigDecimal temperature) { this.temperature = temperature; }
-    public int getPulse() { return pulse; }
-    public void setPulse(int pulse) { this.pulse = pulse; }
+    public Integer getPulse() { return pulse; }
+    public void setPulse(Integer pulse) { this.pulse = pulse; }
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }
 }

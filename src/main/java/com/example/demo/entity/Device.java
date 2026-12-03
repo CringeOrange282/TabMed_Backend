@@ -15,7 +15,7 @@ public class Device {
     @Column(name = "device_name", length = 100, nullable = false)
     private String deviceName;
 
-    @Column(name = "last_session")
+    @Column(name = "last_session", nullable = false)
     private OffsetDateTime lastSession;
 
     @ManyToOne(fetch = FetchType.LAZY)
