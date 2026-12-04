@@ -3,10 +3,14 @@ package com.example.demo.service;
 import com.example.demo.dto.*;
 import com.example.demo.entity.RefreshToken;
 import com.example.demo.entity.User;
+import com.example.demo.exception.ResourceAlreadyExistsException;
+import com.example.demo.exception.ResourceNotFoundException;
+import com.example.demo.exception.TokenRefreshException;
 import com.example.demo.repository.RefreshTokenRepository;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.security.CustomUserDetails;
 import com.example.demo.security.JwtService;
+import jakarta.transaction.Transactional;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -44,7 +48,7 @@ public class AuthService {
         );
 
         User user = userRepository.findByEmail(request.email())
-                .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
+                .orElseThrow(() -> new ResourceNotFoundException("Пользователь не найден"));
 
         String jwtToken = jwtService.generateToken(new CustomUserDetails(user));
         RefreshToken refreshToken =  refreshTokenService.generateRefreshToken(user);
@@ -59,10 +63,10 @@ public class AuthService {
                 refreshToken.getToken()
         );
     }
-
+    @Transactional
     public AuthResponse register(RegisterRequest request){
         if (userRepository.existsByEmail(request.email())){
-            throw new RuntimeException("Email уже занят");
+            throw new ResourceAlreadyExistsException("Пользователь с таким email уже существует");
         }
 
         User user = new User();
@@ -86,9 +90,9 @@ public class AuthService {
                 refreshToken.getToken()
         );
     }
-
+    @Transactional
     public TokenRefreshResponse refresh(RefreshTokenRequest request){
-        RefreshToken refreshToken = refreshTokenRepository.findByToken(request.refreshToken()).orElseThrow(() -> new RuntimeException("Refresh-токен не найден"));
+        RefreshToken refreshToken = refreshTokenRepository.findByToken(request.refreshToken()).orElseThrow(() -> new TokenRefreshException("Refresh токен не найден"));
         refreshTokenService.verifyExpiration(refreshToken);
         String jwtToken = jwtService.generateToken(new CustomUserDetails(refreshToken.getUser()));
         return new TokenRefreshResponse(jwtToken, refreshToken.getToken());
