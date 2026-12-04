@@ -52,7 +52,7 @@ CREATE TABLE public.medication_plans (
     schedule character varying(150) NOT NULL,
     start_date date NOT NULL,
     end_date date NOT NULL,
-    is_tolerated boolean DEFAULT true,
+    is_tolerated boolean DEFAULT true NOT NULL,
     user_id uuid NOT NULL,
     medication_id uuid NOT NULL,
     prescription_id uuid
