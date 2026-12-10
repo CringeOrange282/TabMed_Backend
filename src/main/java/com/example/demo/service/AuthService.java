@@ -94,7 +94,31 @@ public class AuthService {
     public TokenRefreshResponse refresh(RefreshTokenRequest request){
         RefreshToken refreshToken = refreshTokenRepository.findByToken(request.refreshToken()).orElseThrow(() -> new TokenRefreshException("Refresh токен не найден"));
         refreshTokenService.verifyExpiration(refreshToken);
-        String jwtToken = jwtService.generateToken(new CustomUserDetails(refreshToken.getUser()));
-        return new TokenRefreshResponse(jwtToken, refreshToken.getToken());
+        User user = refreshToken.getUser();
+        refreshTokenRepository.delete(refreshToken);
+        String jwtToken = jwtService.generateToken(new CustomUserDetails(user));
+        RefreshToken newRefreshToken = refreshTokenService.generateRefreshToken(user);
+
+        return new TokenRefreshResponse(jwtToken, newRefreshToken.getToken());
     }
+
+    @Transactional
+    public void logout(RefreshTokenRequest request){
+        RefreshToken refreshToken = refreshTokenRepository.findByToken(request.refreshToken())
+                .orElseThrow(() -> new TokenRefreshException("Refresh токен не найден"));
+        refreshTokenRepository.delete(refreshToken);
+    }
+
+    public UserResponse getCurrentUser(CustomUserDetails userDetails) {
+        User user = userDetails.getUser();
+        return new UserResponse(
+                user.getId(),
+                user.getFirstName(),
+                user.getSecondName(),
+                user.getEmail(),
+                user.getRole().name(),
+                user.getEmergencyContact()
+        );
+    }
+
 }
