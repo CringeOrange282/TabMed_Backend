@@ -54,8 +54,6 @@ public class AuthService {
         RefreshToken refreshToken =  refreshTokenService.generateRefreshToken(user);
 
         return new AuthResponse(
-                user.getFirstName(),
-                user.getSecondName(),
                 user.getId(),
                 user.getEmail(),
                 user.getRole().name(),
@@ -73,16 +71,12 @@ public class AuthService {
         user.setPassword(passwordEncoder.encode(request.password()));
         user.setEmail(request.email());
         user.setRole(request.role());
-        user.setFirstName(request.firstName());
-        user.setSecondName(request.secondName());
         user = userRepository.save(user);
 
         String jwtToken = jwtService.generateToken(new CustomUserDetails(user));
         RefreshToken refreshToken =  refreshTokenService.generateRefreshToken(user);
         return new AuthResponse(
 
-                user.getFirstName(),
-                user.getSecondName(),
                 user.getId(),
                 user.getEmail(),
                 user.getRole().name(),
@@ -111,13 +105,17 @@ public class AuthService {
 
     public UserResponse getCurrentUser(CustomUserDetails userDetails) {
         User user = userDetails.getUser();
-        return new UserResponse(
-                user.getId(),
+        UserResponse.ProfileResponse profile = new UserResponse.ProfileResponse(
                 user.getFirstName(),
                 user.getSecondName(),
+                user.getEmergencyContact()
+        );
+
+        return new UserResponse(
+                user.getId(),
                 user.getEmail(),
                 user.getRole().name(),
-                user.getEmergencyContact()
+                profile
         );
     }
 

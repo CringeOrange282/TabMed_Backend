@@ -11,10 +11,10 @@ public class User {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    @Column(name = "first_name", length = 150, nullable = false)
+    @Column(name = "first_name", length = 150)
     private String firstName;
 
-    @Column(name = "second_name", length = 150, nullable = false)
+    @Column(name = "second_name", length = 150)
     private String secondName;
 
     @Column(name = "email", length = 100, nullable = false)
