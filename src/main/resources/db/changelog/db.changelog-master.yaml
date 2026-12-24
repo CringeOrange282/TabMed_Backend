@@ -5,3 +5,6 @@ databaseChangeLog:
       file: db/changelog/v1/002-update-user-roles.sql
   - include:
       file: db/changelog/v1/003-align-user-schema.sql
+  - include:
+      context: dev
+      file: db/changelog/dev/001-seed-dev-data.sql
