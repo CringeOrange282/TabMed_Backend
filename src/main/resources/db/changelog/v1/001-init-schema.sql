@@ -13,7 +13,6 @@ CREATE TABLE public.users (
     role character varying(20) NOT NULL,
     CONSTRAINT chk_user_role CHECK (role IN ('PATIENT', 'RELATIVE', 'CAREGIVER') )
 );
-ALTER TABLE public.users OWNER TO postgres;
 
 -- Table: devices
 CREATE TABLE public.devices (
@@ -22,7 +21,6 @@ CREATE TABLE public.devices (
     last_session timestamp with time zone NOT NULL,
     user_id uuid NOT NULL
 );
-ALTER TABLE public.devices OWNER TO postgres;
 
 -- Table: health_metrics
 CREATE TABLE public.health_metrics (
@@ -34,7 +32,6 @@ CREATE TABLE public.health_metrics (
     CONSTRAINT chk_metrics_pulse CHECK (((pulse >= 30) AND (pulse <= 200))),
     CONSTRAINT chk_metrics_temperature CHECK (((temperature >= 32.0) AND (temperature <= 43.0)))
 );
-ALTER TABLE public.health_metrics OWNER TO postgres;
 
 -- Table: medications
 CREATE TABLE public.medications (
@@ -43,7 +40,6 @@ CREATE TABLE public.medications (
     manufacturer character varying(100) NOT NULL,
     tablet_form character varying(50) NOT NULL
 );
-ALTER TABLE public.medications OWNER TO postgres;
 
 -- Table: medication_plans
 CREATE TABLE public.medication_plans (
@@ -59,7 +55,6 @@ CREATE TABLE public.medication_plans (
 
 
 );
-ALTER TABLE public.medication_plans OWNER TO postgres;
 
 -- Table: prescriptions
 CREATE TABLE public.prescriptions (
@@ -67,7 +62,6 @@ CREATE TABLE public.prescriptions (
     created_at date NOT NULL,
     user_id uuid NOT NULL
 );
-ALTER TABLE public.prescriptions OWNER TO postgres;
 
 -- Table: medication_history
 CREATE TABLE public.medication_history (
@@ -77,7 +71,6 @@ CREATE TABLE public.medication_history (
     plan_id uuid NOT NULL,
     CONSTRAINT chk_status CHECK (status IN ('TAKEN', 'MISSED'))
 );
-ALTER TABLE public.medication_history OWNER TO postgres;
 
 -- Table: refresh_tokens
 CREATE TABLE public.refresh_tokens (
